@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c40fts1f1rm4h" path="res://assets/player/Pink Man/Idle (32x32).png" id="2_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://bi5matnrr3cck" path="res://assets/player/Pink Man/Jump (32x32).png" id="3_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://dxi5xyyf6kieb" path="res://assets/player/Pink Man/Run (32x32).png" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://jqxouhesy5n4" path="res://assets/sounds/jump.wav" id="5_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rj586"]
 atlas = ExtResource("1_dqkch")
@@ -150,7 +151,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_nr8wp")
 }],
 "loop": 1,
-"name": &"hit",
+"name": &"dying",
 "speed": 20.0
 }, {
 "frames": [{
@@ -196,7 +197,7 @@ animations = [{
 "texture": ExtResource("3_tuyoq")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"jumping",
 "speed": 20.0
 }, {
 "frames": [{
@@ -237,12 +238,12 @@ animations = [{
 "texture": SubResource("AtlasTexture_6ip5v")
 }],
 "loop": 1,
-"name": &"run",
+"name": &"running",
 "speed": 20.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3c5t"]
-size = Vector2(61, 75)
+size = Vector2(61, 81)
 
 [node name="Player" type="CharacterBody2D" unique_id=1928169949]
 
@@ -250,8 +251,13 @@ size = Vector2(61, 75)
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_hqrjl")
-animation = &"idle"
+animation = &"dying"
+frame = 2
+frame_progress = 0.80890846
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1729282724]
-position = Vector2(1.5, 10.5)
+position = Vector2(1.5, 4.5)
 shape = SubResource("RectangleShape2D_l3c5t")
+
+[node name="jumpsound" type="AudioStreamPlayer2D" parent="." unique_id=1913258363]
+stream = ExtResource("5_qlg0r")
