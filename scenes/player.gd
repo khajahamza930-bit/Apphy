@@ -1,40 +1,38 @@
 extends CharacterBody2D
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var jumpsound: AudioStreamPlayer2D = $jumpsound
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -850.0
+const SPEED = 200.0
+const JUMP_VELOCITY = -400.0
 
+# gravity value comes from project settings
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
-func _physics_process(delta: float) -> void:
-	
-	# Add animation
-	if velocity.x >1 or velocity.x < -1:
-		animated_sprite_2d.animation = "running"
-	else:
-		animated_sprite_2d.animation = "idle"
-		
-	# Add the gravity.
+@onready var sprite = $AnimatedSprite2D
+@onready var jump_sound = $jumpsound
+
+func _physics_process(delta):
+	# add gravity when in the air
 	if not is_on_floor():
-		velocity += get_gravity() * delta
-		animated_sprite_2d.animation = "jumping"
+		velocity.y += gravity * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	# jump
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-		jumpsound.play()
+		jump_sound.play()
 
-	# Get the input direction and handle the movement/deceleration.
-	var direction := Input.get_axis("left", "right")
-	if direction:
+	# left and right movement (-1, 0 or 1)
+	var direction = Input.get_axis("ui_left", "ui_right")
+	if direction != 0:
 		velocity.x = direction * SPEED
+		sprite.flip_h = direction < 0   # face the way we move
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
+	# choose the animation
+	if not is_on_floor():
+		sprite.play("jumping")
+	elif direction != 0:
+		sprite.play("running")
+	else:
+		sprite.play("idle")
+
 	move_and_slide()
-	
-	if direction == 1.0:
-		animated_sprite_2d.flip_h = false
-		
-	elif direction == -1.0:
-		animated_sprite_2d.flip_h = true

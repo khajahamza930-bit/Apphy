@@ -243,21 +243,21 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3c5t"]
-size = Vector2(61, 81)
+size = Vector2(14, 19.333334)
 
 [node name="Player" type="CharacterBody2D" unique_id=1928169949]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1579355311]
 texture_filter = 1
-scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_hqrjl")
-animation = &"dying"
-frame = 2
-frame_progress = 0.80890846
+animation = &"running"
+frame_progress = 0.8627771
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1729282724]
-position = Vector2(1.5, 4.5)
+position = Vector2(0.5, 0.49999952)
+scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_l3c5t")
 
 [node name="jumpsound" type="AudioStreamPlayer2D" parent="." unique_id=1913258363]
+position = Vector2(-16, -30)
 stream = ExtResource("5_qlg0r")
