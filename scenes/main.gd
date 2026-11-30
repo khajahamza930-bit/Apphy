@@ -1,93 +1,68 @@
-
 extends Node2D
 
-var score: int = 0
-var total_apples: int = 0
-var game_over: bool = false
+var score = 0
+var total_apples = 0
+var game_over = false
 
-@onready var level: Node2D = $level1
-@onready var score_label: Label = get_node_or_null("HUD/ScorePanel/ScoreLabel")
+# the level scene inside Main
+@onready var level = $level1
+# your label (the name is spelled ScoreLable in your scene)
+@onready var score_label = $HUD/ScorePanel/ScoreLable
 
-
-func _ready() -> void:
-	print("Main scene started")
-
-	if score_label == null:
-		push_error("ScoreLabel not found! Check HUD/ScorePanel/ScoreLabel path.")
-	else:
-		print("ScoreLabel connected successfully")
-
+func _ready():
 	setup_level()
-
-
-func setup_level() -> void:
-	if level == null:
-		push_error("level1 node not found!")
-		return
-
-	# Connect enemies
-	var enemies = level.get_node_or_null("Enemies")
-
-	if enemies:
-		for enemy in enemies.get_children():
-			if enemy.has_signal("player_died"):
-				if not enemy.player_died.is_connected(_on_player_died):
-					enemy.player_died.connect(_on_player_died)
-
-	# Connect apples
-	var apples = level.get_node_or_null("Apples")
-
-	if apples:
-		total_apples = apples.get_child_count()
-
-		print("Total apples found: ", total_apples)
-
-		for apple in apples.get_children():
-			if apple.has_signal("collected"):
-				if not apple.collected.is_connected(_on_apple_collected):
-					apple.collected.connect(_on_apple_collected)
-					print("Connected apple: ", apple.name)
-			else:
-				print("WARNING: No collected signal on ", apple.name)
-	else:
-		push_error("Apples node not found inside level1!")
-
 	update_label()
 
+func setup_level():
+	
+	# Connect Exit
+	var exit = level.get_node_or_null("Exit")
+	if exit:
+		exit.body_entered.connect(_on_exit_body_entered)
+	
+	# connect the enemies
+	var enemies = level.get_node_or_null("Enemies")
+	if enemies:
+		for enemy in enemies.get_children():
+			enemy.player_died.connect(_on_player_died)
 
-# APPLE COLLECTION
+	# connect the apples
+	var apples = level.get_node_or_null("Apples")
+	if apples:
+		total_apples = apples.get_child_count()
+		for apple in apples.get_children():
+			apple.collected.connect(_on_apple_collected)
 
-func _on_apple_collected() -> void:
+# ---------------------------
+# SIGNAL HANDLERS
+# ---------------------------
+func _on_exit_body_entered(body: Node2D) ->void:
+	print(body)
+	level += 1
+
+
+func _on_apple_collected():
 	score += 1
-
-	print("APPLE COLLECTED!")
-	print("CURRENT SCORE: ", score, "/", total_apples)
-
+	print("Apple collected: ", score, "/", total_apples)
 	update_label()
 
 	if score >= total_apples:
-		print("ALL APPLES COLLECTED!")
+		print("You collected all apples!")
 
-
-# SCOREBOARD
-
-func update_label() -> void:
-	if score_label:
-		score_label.text = "SCORE: %d" % score
-
-
-# PLAYER DEATH
-
-func _on_player_died(body: Node2D) -> void:
+func _on_player_died(body):
+	# stop if the player is already dead
 	if game_over:
 		return
-
 	game_over = true
 
 	body.die()
 	Engine.time_scale = 0.5
 
+	# wait 0.6 real seconds, then restart
 	await get_tree().create_timer(0.6, true, false, true).timeout
-
-	Engine.time_scale = 1.0
+	Engine.time_scale = 1
 	get_tree().reload_current_scene()
+
+# shows the score on the screen
+func update_label():
+	score_label.text = "SCORE:" + str(score)
