@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://5djx652lc3by"]
 
 [ext_resource type="Texture2D" uid="uid://c2dm8m2akrxqx" path="res://assets/player/Pink Man/Hit (32x32).png" id="1_dqkch"]
+[ext_resource type="Script" uid="uid://v20cp382kvdv" path="res://scenes/player.gd" id="1_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://c40fts1f1rm4h" path="res://assets/player/Pink Man/Idle (32x32).png" id="2_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://bi5matnrr3cck" path="res://assets/player/Pink Man/Jump (32x32).png" id="3_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://dxi5xyyf6kieb" path="res://assets/player/Pink Man/Run (32x32).png" id="4_fjrip"]
@@ -242,21 +243,20 @@ animations = [{
 "speed": 20.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3c5t"]
-size = Vector2(14, 19.333334)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqrjl"]
+size = Vector2(19, 25)
 
 [node name="Player" type="CharacterBody2D" unique_id=1928169949]
+script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1579355311]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_hqrjl")
-animation = &"running"
-frame_progress = 0.8627771
+animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1729282724]
-position = Vector2(0.5, 0.49999952)
-scale = Vector2(1.5, 1.5)
-shape = SubResource("RectangleShape2D_l3c5t")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=982597930]
+position = Vector2(0.5, 3.5)
+shape = SubResource("RectangleShape2D_hqrjl")
 
 [node name="jumpsound" type="AudioStreamPlayer2D" parent="." unique_id=1913258363]
 position = Vector2(-16, -30)
