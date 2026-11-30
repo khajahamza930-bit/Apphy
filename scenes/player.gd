@@ -11,6 +11,7 @@ var is_dead = false
 
 @onready var sprite = $AnimatedSprite2D
 @onready var jump_sound = $jumpsound
+@onready var death_sound: AudioStreamPlayer2D = $DeathSound
 
 func _physics_process(delta):
 	# if dead, do nothing (no moving, no jumping)
@@ -46,6 +47,7 @@ func _physics_process(delta):
 
 # call this function when something kills the player
 func die():
+	death_sound.play()
 	# stop if already dead, so the message prints only once
 	if is_dead:
 		return
