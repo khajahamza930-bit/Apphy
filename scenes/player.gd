@@ -6,10 +6,17 @@ const JUMP_VELOCITY = -700.0
 # gravity value comes from project settings
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
+# becomes true when the player is killed
+var is_dead = false
+
 @onready var sprite = $AnimatedSprite2D
 @onready var jump_sound = $jumpsound
 
 func _physics_process(delta):
+	# if dead, do nothing (no moving, no jumping)
+	if is_dead:
+		return
+
 	# add gravity when in the air
 	if not is_on_floor():
 		velocity.y += gravity * delta
@@ -37,5 +44,12 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-	# debug line, delete it after testing
-	print(position.y, " ", is_on_floor(), " ", sprite.animation)
+# call this function when something kills the player
+func die():
+	# stop if already dead, so the message prints only once
+	if is_dead:
+		return
+	is_dead = true
+	print("Player is dead")
+	velocity = Vector2.ZERO
+	sprite.play("dying")
