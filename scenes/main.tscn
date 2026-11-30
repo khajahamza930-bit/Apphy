@@ -20,7 +20,7 @@ shadow_size = 5
 script = ExtResource("1_0wfyh")
 
 [node name="level1" parent="." unique_id=789725840 instance=ExtResource("3_sugp2")]
-position = Vector2(1, 40)
+position = Vector2(-26, 21)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=638967869]
 

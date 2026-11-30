@@ -291,10 +291,10 @@ position = Vector2(233, 202.66667)
 position = Vector2(79.333336, 155.33334)
 
 [node name="Apple4" parent="Apples" unique_id=345687840 instance=ExtResource("5_dywbp")]
-position = Vector2(136.33334, 122.666664)
+position = Vector2(152.66667, 122.666664)
 
 [node name="Apple5" parent="Apples" unique_id=782616942 instance=ExtResource("5_dywbp")]
-position = Vector2(247.66667, 91.33333)
+position = Vector2(208.33334, 108.666664)
 
 [node name="Apple6" parent="Apples" unique_id=499807764 instance=ExtResource("5_dywbp")]
 position = Vector2(347, 90.99999)
