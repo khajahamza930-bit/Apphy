@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b835otj8vicg7" path="res://scenes/apple.gd" id="1_3dmh2"]
 [ext_resource type="Texture2D" uid="uid://c0cvadn7h8uw" path="res://asset/assets/images/Collectibles/Collected.png" id="1_7vr8k"]
 [ext_resource type="Texture2D" uid="uid://dwips7oj7giq7" path="res://asset/assets/images/Collectibles/Apple.png" id="2_3dmh2"]
+[ext_resource type="AudioStream" uid="uid://bfwdhndnfo406" path="res://asset/assets/sounds/collect_apple.wav" id="4_pg1xk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pg1xk"]
 atlas = ExtResource("1_7vr8k")
@@ -192,5 +193,9 @@ autoplay = "default"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2085004692]
 position = Vector2(0, -1.6666667)
 shape = SubResource("CircleShape2D_hqrjl")
+
+[node name="CollectedSound" type="AudioStreamPlayer2D" parent="." unique_id=1191101300]
+stream = ExtResource("4_pg1xk")
+pitch_scale = 1.5
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

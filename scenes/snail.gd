@@ -1,37 +1,40 @@
 extends Area2D
 
+# main.gd listens to this signal
+signal player_died(body)
+
 # how fast the snail walks
 const SPEED = 40.0
 
 var direction = 1   # 1 = right, -1 = left
 
 @onready var sprite = $AnimatedSprite2D
-@onready var timer = $Timer
 @onready var ray = $RayCast2D
 
 func _ready():
-	# stop the timer, it should only start when the player is hit
-	timer.stop()
-	timer.one_shot = true
-	timer.wait_time = 0.6
-	# connect the signal only if it is not connected already
+	# connect only if it is not connected already
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 	sprite.play("running")
 
 func _process(delta):
-	# turn around when the ray touches a wall
+	# turn around only when the ray touches a wall (not the player)
 	if ray.is_colliding():
-		direction = direction * -1
-
-	# make the ray look in the walking direction
-	ray.target_position.x = 24 * direction
+		var thing = ray.get_collider()
+		if not thing.has_method("die"):
+			turn_around()
 
 	# move the snail
 	position.x += direction * SPEED * delta
 
 	# the snail picture faces left, so flip it when going right
 	sprite.flip_h = direction > 0
+
+func turn_around():
+	direction = direction * -1
+	# point the ray the new way and update it right now
+	ray.target_position.x = 24 * direction
+	ray.force_raycast_update()
 
 func _on_body_entered(body):
 	# only react to the player (it has a die function)
@@ -44,8 +47,6 @@ func _on_body_entered(body):
 		print("Snail killed")
 		queue_free()
 	else:
-		# player touched the side, so the player dies
+		# player touched the side
 		print("Player killed by snail")
-		body.die()
-		Engine.time_scale = 0.5
-		timer.start()
+		player_died.emit(body)

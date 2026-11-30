@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dl8krpwqrhqbk" path="res://asset/assets/images/Snail/Walk (38x24).png" id="1_6lcqf"]
 [ext_resource type="Script" uid="uid://m4b4t85kvtn3" path="res://scenes/snail.gd" id="1_oqbjf"]
-[ext_resource type="Script" uid="uid://bnss1h13jcbl" path="res://scenes/timer.gd" id="3_5b1ba"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oqbjf"]
 atlas = ExtResource("1_6lcqf")
@@ -106,11 +105,6 @@ shape = SubResource("RectangleShape2D_c4pq3")
 texture_filter = 1
 position = Vector2(6, 0)
 shape = SubResource("CircleShape2D_hqrjl")
-
-[node name="Timer" type="Timer" parent="." unique_id=79359087]
-wait_time = 2.0
-autostart = true
-script = ExtResource("3_5b1ba")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=2012363609]
 target_position = Vector2(24, 0)
