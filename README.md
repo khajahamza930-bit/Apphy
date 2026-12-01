@@ -1,4 +1,4 @@
-Adventure
+Apphy
 A small 2D pixel-art platformer made with Godot 4.7. Run, jump, collect apples and stay away from the snails!
 > Add a screenshot or GIF of your game here, for example: `![Gameplay](screenshots/gameplay.png)`
 About the game
