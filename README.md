@@ -1,58 +1,129 @@
-Apphy
-A small 2D pixel-art platformer made with Godot 4.7. Run, jump, collect apples and stay away from the snails!
-> Add a screenshot or GIF of your game here, for example: `![Gameplay](screenshots/gameplay.png)`
-About the game
-You play as a little pink character in a brick-walled level. Your goal is to collect all the apples while dodging the snails that patrol the floor. You can defeat a snail by jumping on top of it, but if you touch it from the side, you die and the level restarts.
-Features
-Smooth platformer movement with running, jumping and falling animations
-Apples to collect, with a live score shown on screen
-Patrolling snail enemies that turn around at walls
-Stomp on a snail to defeat it
-Sound effects for jumping, collecting apples and dying
-Death animation and quick level restart
-Level built with Godot's TileMap system
-Controls
-Key	Action
-Left / Right arrow	Move
-Space (or Enter)	Jump
-How to play
-Walk and jump across the platforms.
-Collect every apple to raise your score.
-Jump on top of snails to defeat them.
-Do not touch a snail from the side, or you will die.
-Run the project
-Install Godot 4.7 (the standard version, not .NET).
-Download or clone this repository.
-Open Godot, click Import, and choose the `project.godot` file.
-Press F5 to play.
+# Apphy 
+
+A small 2D pixel-art platformer game built using **Godot Engine 4.7**.
+
+In Apphy, you play as a little pink character who explores a brick-walled level, collects apples, and tries to avoid dangerous snails. Jump across platforms, defeat enemies by landing on them, and collect all the apples to complete your adventure!
+
+## About the Game
+
+Apphy is a simple platformer where timing and movement are important. Your main goal is to collect all the apples scattered throughout the level while avoiding the snails that move around the platforms.
+
+Be careful! Touching a snail from the side will make your character die and restart the level. However, you can defeat a snail by jumping directly on top of it.
+
+## Features
+
+- Smooth player movement with running, jumping, and falling animations.
+- Collectible apples with a live score display.
+- Snail enemies that patrol the platforms and turn around when they reach walls.
+- Ability to defeat snails by jumping on them.
+- Sound effects for jumping, collecting apples, and dying.
+- Death animation with an automatic level restart.
+- Level designed using Godot's TileMap system.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| Left Arrow | Move left |
+| Right Arrow | Move right |
+| Space | Jump |
+| Enter | Jump |
+
+## How to Play
+
+1. Move around the level using the left and right arrow keys.
+2. Jump across platforms and collect as many apples as possible.
+3. Watch out for the snails moving around the level.
+4. Jump on top of a snail to defeat it.
+5. Avoid touching snails from the side, or you will have to restart.
+6. Try to collect every apple!
+
+## Getting Started
+
+Want to try the game on your computer? Follow these steps.
+
+### Requirements
+
+- Godot Engine 4.7 (Standard version, not .NET).
+
+### Installation
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+   ```
+
+2. Open Godot Engine.
+3. Click **Import** and select the `project.godot` file from the downloaded project folder.
+4. Wait for the project to load.
+5. Press **F5** to run the game.
+
+That's it! You're ready to play Apphy.
+
+## Play Online
+
+An online version of the game may be available in the future.
+
+- **itch.io:** Coming soon.
+- **Downloads:** Check the Releases section of this repository.
+
+## Project Structure
+
+```text
+Apphy/
+├── scenes/
+│   ├── Main scene
+│   ├── Player scene
+│   ├── Snail scene
+│   ├── Apple scene
+│   └── Levels/
+├── scripts/
+│   └── Game scripts
+└── asset/
+    ├── Images
+    ├── Sounds
+    └── Fonts
 ```
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
-```
-Play online
-itch.io: add your game page link here
-Downloads: see the Releases section of this repository
-Project structure
-```
-scenes/          Main scene, player, snail, apple and the levels folder
-scripts/         Game scripts
-asset/           Images, sounds and fonts
-```
-How the main parts work:
-`main.gd` keeps the score, updates the score label, and restarts the level when the player dies.
-`player.gd` handles movement, jumping, animations and the death state.
-`snail.gd` moves the snail, turns it around at walls, and sends a signal when it hits the player.
-`apple.gd` plays a sound and animation, then tells `main.gd` that it was collected.
-Built with
-Godot Engine 4.7 and GDScript
-Credits
-Add the names of the asset creators and their licences here. Check the licence of each pack before publishing.
-Character sprites (Pink Man): creator and link
-Snail sprites: creator and link
-Terrain tiles (16x16): creator and link
-Apple and collectible sprites: creator and link
-Sound effects and music: creator and link
-Font (Square-Black): creator and link
-Author
-Made by Hamza.
-Licence
-Add your licence here, for example MIT for the code. Keep the licences of the assets you used.
+
+## How the Game Works
+
+Here is a quick overview of what the main scripts do:
+
+- **main.gd:** Manages the game score, updates the score display, and restarts the level when the player dies.
+- **player.gd:** Handles player movement, jumping, animations, and the death state.
+- **snail.gd:** Controls snail movement, makes enemies turn around at walls, and handles player collisions.
+- **apple.gd:** Handles apple collection, plays the collection animation and sound, and updates the game score.
+
+## Built With
+
+- [Godot Engine 4.7](https://godotengine.org/)
+- GDScript
+- Pixel-art assets
+
+## Credits
+
+A big thank you to the original creators of the assets used in this project.
+
+Asset credits and licence information will be added below:
+
+- **Character Sprites (Pink Man):** Creator and source link.
+- **Snail Sprites:** Creator and source link.
+- **Terrain Tiles (16x16):** Creator and source link.
+- **Apple Sprites:** Creator and source link.
+- **Sound Effects and Music:** Creator and source link.
+- **Square-Black Font:** Creator and source link.
+
+Please check the original asset licences before redistributing or publishing the game.
+
+## Author
+
+**Khaja Ameen Uddin**
+
+Built with curiosity, creativity, and a love for game development.
+
+## Licence
+
+The code licence will be added here.
+
+Please note that third-party assets may have their own licences and usage restrictions.
