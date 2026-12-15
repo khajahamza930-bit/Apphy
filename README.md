@@ -1,75 +1,54 @@
-# Apphy 
+# Apphy
 
-A small 2D pixel-art platformer game built using **Godot Engine 4.7**.
+A small 2D game developed using Godot Engine 4.7.
 
-In Apphy, you play as a little pink character who explores a brick-walled level, collects apples, and tries to avoid dangerous snails. Jump across platforms, defeat enemies by landing on them, and collect all the apples to complete your adventure!
+Play as a small pink character and explore a level comprised of brick walls. Avoid slugs and gather apples to successfully complete Apphy – jump between platforms and jump on enemy slugs to overcome them.
 
-## About the Game
-
-Apphy is a simple platformer where timing and movement are important. Your main goal is to collect all the apples scattered throughout the level while avoiding the snails that move around the platforms.
-
-Be careful! Touching a snail from the side will make your character die and restart the level. However, you can defeat a snail by jumping directly on top of it.
-
+About Apphy
+Apphy is a basic platform game. The aim of the game is to gather all of the apples which are spread across a level. Be wary of slugs which also wander around on the platforms.
+If you accidentally collide with a slug (from the sides) then your character will die and the level will be reloaded. However, you can kill slugs by jumping on to them.
 ## Features
+Nice animated controls allowing you to run, jump and fall.
+Collectable apples – with score tracking.
+Enemy slugs which walk along platforms and reverse direction upon hitting a wall.
+Ability to kill slugs by jumping on to them.
 
-- Smooth player movement with running, jumping, and falling animations.
-- Collectible apples with a live score display.
-- Snail enemies that patrol the platforms and turn around when they reach walls.
-- Ability to defeat snails by jumping on them.
-- Sound effects for jumping, collecting apples, and dying.
-- Death animation with an automatic level restart.
-- Level designed using Godot's TileMap system.
-
+Sound effects for jumping, apple collection and character death.
+Death animation – followed by automatic reloading of the current level.
+Level created using Godots TileMap functionality.
 ## Controls
-
-| Key | Action |
-|---|---|
-| Left Arrow | Move left |
-| Right Arrow | Move right |
-| Space | Jump |
-| Enter | Jump |
-
+Left Arrow – Move left
+Right Arrow – Move right
+Space – Jump
+Enter – Jump
 ## How to Play
-
-1. Move around the level using the left and right arrow keys.
-2. Jump across platforms and collect as many apples as possible.
-3. Watch out for the snails moving around the level.
-4. Jump on top of a snail to defeat it.
-5. Avoid touching snails from the side, or you will have to restart.
-6. Try to collect every apple!
-
+Use the left and right arrow keys to navigate around a level.
+Jump between platforms and gather as many apples as you can.
+Avoid the slugs which wander around on the level.
+Jump onto slugs to kill them.
+Do not collide with slugs (from the sides) or you will need to reload the level.
+Try to gather all of the apples.
 ## Getting Started
-
-Want to try the game on your computer? Follow these steps.
-
+If you would like to play Apphy on your own computer then please follow the instructions below.
 ### Requirements
 
-- Godot Engine 4.7 (Standard version, not .NET).
-
+Godot Engine 4.7 (standard – not .NET).
 ### Installation
+Clone this repo:
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+```
+Launch Godot Engine.
+Click on ‘Import’ and then choose the ‘project.godot’ file (from within the downloaded project directory).
 
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
-   ```
-
-2. Open Godot Engine.
-3. Click **Import** and select the `project.godot` file from the downloaded project folder.
-4. Wait for the project to load.
-5. Press **F5** to run the game.
-
-That's it! You're ready to play Apphy.
-
+Allow the project to load.
+Hit F5 to start playing the game.
+You’re now all set to play Apphy!
 ## Play Online
-
-An online version of the game may be available in the future.
-
-- **itch.io:** Coming soon.
-- **Downloads:** Check the Releases section of this repository.
-
-## Project Structure
-
+Possibly in the future an online version of Apphy will also be made available.
+itch.io – coming soon.
+Downloads – See the ‘Releases’ tab on this repo to download Apphy.
+Project Organisation
 ```text
 Apphy/
 ├── scenes/
@@ -81,49 +60,39 @@ Apphy/
 ├── scripts/
 │   └── Game scripts
 └── asset/
-    ├── Images
-    ├── Sounds
-    └── Fonts
+├── Images
+├── Sounds
+└── Fonts
 ```
+How it works
+Below is a summary of some key scripts:
+main.gd – responsible for keeping track of and displaying the players score. Also reloads a level when the player dies.
+player.gd – controls player actions (including jumping), as well as managing the players death.
+snail.gd – controls slug enemy behaviour (including reversing direction when hitting a wall). Also deals with player interactions with slugs.
+apple.gd – allows apples to be collected. An animation and sound effect are played when an apple is collected. Again, the players score is updated.
+Tools Used
+Godot Engine 4.7
+GDScript
+Pixel art graphics
+Acknowledgements
+I would like to thank those who originally produced the various assets used within this project.
 
-## How the Game Works
+Asset details and licence(s) will be provided below:
 
-Here is a quick overview of what the main scripts do:
+Pink Man character graphics – Name of creator and link to source.
+Slug graphics – Name of creator and link to source.
+16×16 ground tiles – Name of creator and link to source.
+Apple graphics – Name of creator and link to source.
+Game sounds and music – Name of creator and link to source.
+Square Black Font – Name of creator and link to source.
+Always check the licences associated with any external assets if you intend to re-distribute or publish your own version of this game.
 
-- **main.gd:** Manages the game score, updates the score display, and restarts the level when the player dies.
-- **player.gd:** Handles player movement, jumping, animations, and the death state.
-- **snail.gd:** Controls snail movement, makes enemies turn around at walls, and handles player collisions.
-- **apple.gd:** Handles apple collection, plays the collection animation and sound, and updates the game score.
+Khaja Ameen Uddin
 
-## Built With
-
-- [Godot Engine 4.7](https://godotengine.org/)
-- GDScript
-- Pixel-art assets
-
-## Credits
-
-A big thank you to the original creators of the assets used in this project.
-
-Asset credits and licence information will be added below:
-
-- **Character Sprites (Pink Man):** Creator and source link.
-- **Snail Sprites:** Creator and source link.
-- **Terrain Tiles (16x16):** Creator and source link.
-- **Apple Sprites:** Creator and source link.
-- **Sound Effects and Music:** Creator and source link.
-- **Square-Black Font:** Creator and source link.
-
-Please check the original asset licences before redistributing or publishing the game.
-
-## Author
-
-**Khaja Ameen Uddin**
-
-Built with curiosity, creativity, and a love for game development.
+Developed with interest and imagination – and a passion for creating games!
 
 ## Licence
 
-The code licence will be added here.
+The code licence will be detailed here.
 
-Please note that third-party assets may have their own licences and usage restrictions.
+Note – external assets may be subject to their own licences and conditions relating to their use.
